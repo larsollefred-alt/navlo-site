@@ -3,27 +3,26 @@
 /* Höjden sitter på bandet, inte på listan: base.css har `ul[class] { padding: 0 }`
    som har högre specificitet än en ensam klass och nollar padding på <ul>. */
 .trustbar {
-  padding-block: var(--sds-size-space-800);
+  padding-block: var(--sds-size-space-600);
   background: var(--navlo-color-navy);
   color: var(--sds-color-text-brand-on-brand);
 }
 .trustbar__list {
   display: grid;
-  gap: var(--sds-size-space-400);
-  font-size: var(--sds-typography-subheading-size);
+  grid-template-columns: repeat(3, 1fr);
+  font-size: clamp(0.8125rem, 0.5rem + 1.6vw, 1rem);
   font-weight: var(--sds-typography-weight-semibold);
+  line-height: 1.35;
   text-align: center;
 }
-.trustbar__list li { padding-inline: var(--sds-size-space-400); }
+.trustbar__list li { padding-inline: var(--sds-size-space-100); text-wrap: balance; }
+.trustbar__list li + li { border-left: 1px solid rgb(255 255 255 / 0.28); }
 
 @media (min-width: 768px) {
-  .trustbar { padding-block: var(--sds-size-space-600); }
-  .trustbar__list {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-  }
+  .trustbar__list { font-size: var(--sds-typography-subheading-size); line-height: inherit; }
+  .trustbar__list li { padding-inline: var(--sds-size-space-400); }
   /* Tunna skiljelinjer, även ytterst — som i referensen. */
-  .trustbar__list li { border-left: 1px solid rgb(255 255 255 / 0.28); }
+  .trustbar__list li:first-child { border-left: 1px solid rgb(255 255 255 / 0.28); }
   .trustbar__list li:last-child { border-right: 1px solid rgb(255 255 255 / 0.28); }
 }
 
@@ -895,6 +894,14 @@
 
 .testimonial__quote::before { content: "\201C"; left: 0; top: 0; }
 .testimonial__quote::after { content: "\201D"; right: 0; top: 0; }
+
+/* Mobil: citattecknen vid sidan tog 128px av bredden och gav för många rader.
+   Ett citattecken ovanför texten, så citatet får hela bredden. */
+@media (max-width: 767px) {
+  .testimonial__quote { padding-inline: 0; font-size: 1.125rem; text-wrap: pretty; }
+  .testimonial__quote::before { position: static; display: block; height: 2.25rem; }
+  .testimonial__quote::after { content: none; }
+}
 
 .testimonial__author { display: flex; flex-direction: column; }
 .testimonial__author span { font-size: var(--sds-typography-body-size-small); color: var(--sds-color-text-default-secondary); }
