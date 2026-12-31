@@ -69,7 +69,7 @@
   --sds-effects-shadow-300: 0 4px 4px -1px #0c0c0d0d, 0 4px 4px -1px #0c0c0d1a;
 
   /* Layout */
-  --container-max: 1200px;
+  --container-max: 1150px;
   --container-narrow: 760px;
   --gutter: var(--sds-size-space-400);
   --section-space: var(--sds-size-space-1600);
@@ -82,6 +82,9 @@
 
 @media (min-width: 1024px) {
   :root {
+    /* 32px klistrade innehållet mot fönsterkanten på laptopbredder (1280 och
+       smalare), där containern ännu inte nått sin maxbredd. */
+    --gutter: var(--sds-size-space-1600);
     --section-space: var(--sds-size-space-2400);
     --header-height: 96px;
   }

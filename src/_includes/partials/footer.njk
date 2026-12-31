@@ -13,7 +13,7 @@
         <li><a href="/tjanster/">Tjänster</a></li>
         <li><a href="/portfolio/">Portfolio</a></li>
         <li><a href="/kontakt/">Kontakt</a></li>
-        <li><a href="/webbyra-karlstad/">Webbyrå Karlstad</a></li>
+        <li><a href="/webbdesigner-karlstad/">Webbdesigner Karlstad</a></li>
         <li><a href="/hemsida-karlstad/">Hemsida Karlstad</a></li>
       </ul>
     </nav>
@@ -23,6 +23,9 @@
         <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
         <li><a href="tel:{{ site.phoneHref }}">{{ site.phone }}</a></li>
         <li>{{ site.city }}, Värmland</li>
+        {%- if site.instagram %}
+        <li><a href="{{ site.instagram }}" rel="me noopener" target="_blank">Instagram</a></li>
+        {%- endif %}
       </ul>
     </div>
   </div>

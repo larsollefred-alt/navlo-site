@@ -1,0 +1,53 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }}
+
+{#- | safe överallt: detta är en textfil, så HTML-escapning (&amp;) får inte läcka in #}
+> {{ site.pitch | safe }}
+
+{{ site.name }} är en webbyrå i {{ site.city }}, {{ site.region }}, som bygger
+hemsidor åt små företag. En person sköter design, bygge och sökoptimering hela
+vägen — ingen projektledare emellan.
+
+- Ort: {{ site.city }}, {{ site.region }}, Sverige
+- E-post: {{ site.email }}
+- Telefon: {{ site.phone }}
+{%- if site.instagram %}
+- Instagram: {{ site.instagram }}
+{%- endif %}
+{%- if site.address.street %}
+- Adress: {{ site.address.street }}, {{ site.address.postalCode }} {{ site.city }}
+{%- endif %}
+{#- Tomt tills företaget är registrerat; fyll i site.json så dyker det upp här #}
+{%- if site.orgnr %}
+- Organisationsnummer: {{ site.orgnr }}
+{%- endif %}
+
+## Tjänster
+
+{% for s in services -%}
+- [{{ s.title | safe }}]({{ site.url }}/tjanster/{{ s.slug }}/): {{ s.description | safe }}
+{% endfor %}
+## Sidor
+
+- [Start]({{ site.url }}/): översikt över tjänster, arbeten och priser
+- [Tjänster]({{ site.url }}/tjanster/): vad som ingår i varje tjänst
+- [Portfolio]({{ site.url }}/portfolio/): hemsidor vi byggt åt kunder
+- [Kontakt]({{ site.url }}/kontakt/): formulär för förfrågningar
+- [Integritetspolicy]({{ site.url }}/integritetspolicy/)
+- [Cookies]({{ site.url }}/cookies/)
+
+## Kundcase
+
+{% for c in collections.portfolio -%}
+- [{{ c.data.title | safe }}]({{ site.url }}{{ c.url }}){% if c.data.industry %} ({{ c.data.industry | safe }}){% endif %}: {{ c.data.description | safe }}
+{% endfor %}
+## Vanliga frågor
+
+{% for item in collections.faq -%}
+**{{ item.data.question | safe }}**
+{{ item.data.answer | safe }}
+
+{% endfor -%}

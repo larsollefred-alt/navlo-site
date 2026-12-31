@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
-seoTitle: Navlo – Hemsidor i Karlstad för småföretag
-description: Vi bygger moderna hemsidor för småföretag i Karlstad. Snabb leverans, personlig support, SEO från start.
+seoTitle: Navlo – Hemsidor i Karlstad för lokala företag
+description: Vi bygger moderna hemsidor för lokala företag i Karlstad. Snabb leverans, personlig support, SEO från start.
 ---
 {% from "partials/icons.njk" import icon %}
 <script type="application/ld+json">
@@ -45,6 +45,22 @@ description: Vi bygger moderna hemsidor för småföretag i Karlstad. Snabb leve
         {%- endfor %}
       ]{% if site.sameAs.length %},
       "sameAs": {{ site.sameAs | dump | safe }}{% endif %}
+    },
+    {#- Samma frågor och svar som visas i #vanliga-fragor längre ned.
+        Google kräver att innehållet syns på sidan för att få märkas upp. #}
+    {
+      "@type": "FAQPage",
+      "@id": "{{ site.url }}/#faq",
+      "inLanguage": "sv-SE",
+      "mainEntity": [
+        {%- for item in collections.faq %}
+        {
+          "@type": "Question",
+          "name": {{ item.data.question | dump | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ item.data.answer | dump | safe }} }
+        }{{ "," if not loop.last }}
+        {%- endfor %}
+      ]
     }
   ]
 }
@@ -53,10 +69,11 @@ description: Vi bygger moderna hemsidor för småföretag i Karlstad. Snabb leve
 <section class="hero">
   <div class="container hero__grid">
     <div class="hero__text">
-      <h1 class="title-hero">Hemsidor för småföretag i {{ site.city }}</h1>
-      <p class="hero__lead">Jag designar, bygger och sökoptimerar hemsidor för små företag – så att fler kunder hittar dig, litar på dig och hör av sig. Färdig sida på 2–4 veckor.</p>
+      <p class="hero__path" aria-hidden="true">/startsida</p>
+      <h1 class="title-hero">Hemsidor för lokala företag i {{ site.city }}</h1>
+      <p class="hero__lead">Byggda i WordPress – inte AI-genererade. Hemsidor som faktiskt visar resultat, från lansering till löpande drift.</p>
       <p class="button-row button-row--start">
-        <a class="button button--primary" href="#kontakt">Kom igång</a>
+        <a class="button button--primary" href="#kontakt">Kontakta mig</a>
         <a class="button button--secondary" href="/portfolio/">Portfolio</a>
       </p>
     </div>
@@ -64,6 +81,16 @@ description: Vi bygger moderna hemsidor för småföretag i Karlstad. Snabb leve
     <div class="hero__media">
       {% image "/assets/img/webbdesigner-karlstad-navlo.jpg", "Laptop med kod på skärmen – Navlo bygger en ny hemsida för ett småföretag i Karlstad", "(min-width: 1024px) 50vw, 100vw", "eager", "hero__img" %}
     </div>
+  </div>
+</section>
+
+<section class="trustbar" aria-label="Kort om Navlo">
+  <div class="container">
+    <ul class="trustbar__list">
+      <li>Byggt i WordPress</li>
+      <li>Levereras på 2 veckor</li>
+      <li>Baserad i {{ site.city }}</li>
+    </ul>
   </div>
 </section>
 

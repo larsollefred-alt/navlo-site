@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  {#- Cookiebot (consent.cookiebot.com) needs its own hosts plus inline styles for its banner #}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://consent.cookiebot.com https://consentcdn.cookiebot.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://consent.cookiebot.com https://imgsct.cookiebot.com; font-src 'self'; connect-src 'self' https://consent.cookiebot.com https://consentcdn.cookiebot.com; frame-src https://consentcdn.cookiebot.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+  {#- Must be the first script on the page so auto-blocking can hold back other scripts until consent #}
+  <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="{{ site.cookiebotId }}" data-blockingmode="auto" type="text/javascript"></script>
   {#- seoTitle = full <title> (max 60 tecken); otherwise "title | Navlo" #}
   {%- set pageTitle = seoTitle or ((title + " | " + site.name) if title else site.name) %}
   {%- set pageDescription = description or site.pitch %}
@@ -61,6 +64,5 @@
     {{ content | safe }}
   </main>
   {% include "partials/footer.njk" %}
-  {% include "partials/cookie-banner.njk" %}
 </body>
 </html>
